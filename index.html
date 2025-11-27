@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Mini Project 2 – Course Explorer</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="page-header">
+    <h1>Course Explorer</h1>
+    <p>Upload a JSON file, filter courses, sort them, and click to see details.</p>
+</header>
+
+<main class="layout">
+    <section class="controls">
+
+        <fieldset class="panel">
+            <legend>1. Load Course Data (JSON)</legend>
+            <label class="file-label">
+                Choose JSON file:
+                <input type="file" id="fileInput" accept=".json" />
+            </label>
+        </fieldset>
+
+        <fieldset class="panel">
+            <legend>2. Filter Courses</legend>
+
+            <div class="filter-row">
+                <label for="departmentFilter">Department</label>
+                <select id="departmentFilter"></select>
+            </div>
+
+            <div class="filter-row">
+                <label for="levelFilter">Level</label>
+                <select id="levelFilter"></select>
+            </div>
+
+            <div class="filter-row">
+                <label for="creditsFilter">Credits</label>
+                <select id="creditsFilter"></select>
+            </div>
+
+            <div class="filter-row">
+                <label for="instructorFilter">Instructor</label>
+                <select id="instructorFilter"></select>
+            </div>
+
+        </fieldset>
+
+        <fieldset class="panel">
+            <legend>3. Sort Courses</legend>
+            <div class="filter-row">
+                <label for="sortSelect">Sort By</label>
+                <select id="sortSelect">
+                    <option value="">None</option>
+                    <option value="title-asc">Title (A → Z)</option>
+                    <option value="title-desc">Title (Z → A)</option>
+                    <option value="id-asc">ID (A → Z)</option>
+                    <option value="id-desc">ID (Z → A)</option>
+                    <option value="semester-asc">Semester (Oldest → Newest)</option>
+                    <option value="semester-desc">Semester (Newest → Oldest)</option>
+                </select>
+            </div>
+        </fieldset>
+
+        <div id="errorBox" class="error-box"></div>
+    </section>
+
+    <section class="courses-area">
+        <section class="panel panel-list">
+            <h2>Course Listings</h2>
+            <ul id="courseList" class="course-list"></ul>
+        </section>
+
+        <section class="panel panel-details">
+            <h2>Course Details</h2>
+            <div id="courseDetails" class="course-details">
+                <p>Select a course to see its full details.</p>
+            </div>
+        </section>
+    </section>
+</main>
+
+<footer class="page-footer">
+    <p>Mini Project 2 – Course Explorer</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
